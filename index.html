@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website questionnaire</title>
+<style>
+:root{--bg:#f4ece2;--card:#fffaf4;--ink:#3f352e;--muted:#7a6d63;--line:#d9c9b8;--accent:#5a4538}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 80px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0 0 6px}
+.intro{color:var(--muted);margin:0 0 24px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:14px}
+.q label.t{display:block;font-weight:600;margin-bottom:2px}
+.q .h{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+input[type=text],input[type=email],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit}
+textarea{min-height:92px;resize:vertical}
+.row{display:grid;gap:10px}.row.two{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.row.two{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.chk input{margin-top:5px}
+.small{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--accent);color:#fff}
+button.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+#out{display:none;margin-top:22px}
+#out textarea{min-height:260px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.note{background:#efe2d3;border-radius:12px;padding:12px 14px;font-size:.92rem;margin-top:12px}
+</style></head><body><div class="wrap">
+<h1>Website questionnaire</h1>
+<p class="intro">8 quick questions. Skip anything you're unsure about, and we can fill it in later. At the end you'll get a summary to copy and send back.</p>
+<form id="f" onsubmit="return false">
+
+<div class="q"><label class="t" for="a1">1. Your business</label><p class="h">Business name, what you do, and who your ideal customers are.</p>
+<div class="row"><input type="text" id="a1n" placeholder="Business name"><textarea id="a1" placeholder="What you do, and who it's for"></textarea></div></div>
+
+<div class="q"><label class="t" for="a2">2. Where you work</label><p class="h">Your city or area, and whether customers come to you, you go to them, or it's online.</p>
+<textarea id="a2"></textarea></div>
+
+<div class="q"><label class="t" for="a3">3. Services / products</label><p class="h">One per line: name, "from" price, and how long it takes (for services) or what it is (for products). Example: <i>Bridal makeup, from £250, 2 hours</i></p>
+<textarea id="a3" style="min-height:130px"></textarea></div>
+
+<div class="q"><label class="t">4. Contact and languages</label><p class="h">How should people book or contact you? Only include details you're happy to show publicly.</p>
+<div class="row two"><input type="text" id="a4w" placeholder="WhatsApp number"><input type="text" id="a4p" placeholder="Phone (if public)"><input type="email" id="a4e" placeholder="Email"><input type="text" id="a4i" placeholder="Instagram / TikTok handle"></div>
+<div class="row" style="margin-top:10px"><select id="a4b"><option value="">Preferred way to book…</option><option>WhatsApp message</option><option>Enquiry form</option><option>Booking link (e.g. Fresha, Calendly)</option><option>Phone call</option></select>
+<input type="text" id="a4l" placeholder="Booking link, if you have one">
+<select id="a4g"><option value="">Website language…</option><option>English only</option><option>English + Traditional Chinese</option><option>English + Simplified Chinese</option><option>Other (write in notes)</option></select></div></div>
+
+<div class="q"><label class="t">5. Look and feel</label><p class="h">Send 2 or 3 websites you like, and say what you like about them. Then colours and mood.</p>
+<div class="row"><textarea id="a5r" placeholder="Website links, plus what you like (layout, colours, photos…)"></textarea>
+<input type="text" id="a5c" placeholder="Brand colours, logo or font, if you have them">
+<input type="text" id="a5m" placeholder="Mood in 3 words (e.g. soft, luxury, friendly)">
+<input type="text" id="a5d" placeholder="Anything you dislike or want to avoid"></div>
+<div class="note">Please also send any specific screenshots of websites or pages which you like along with the summary.</div></div>
+
+<div class="q"><label class="t" for="a6">6. About you</label><p class="h">A few lines about you, any tagline you use, and qualifications, years of experience or reviews you'd like shown.</p>
+<textarea id="a6" style="min-height:120px"></textarea></div>
+
+<div class="q"><label class="t">7. Photos</label><p class="h">Your best photos (your work, you at work, your logo). Easiest: put them in a shared folder and paste the link here (Google Drive, iCloud, Dropbox or WeTransfer). Or just send them on WhatsApp with this summary.</p>
+<input type="text" id="a7l" placeholder="Link to your photo folder" style="margin-bottom:8px">
+<div class="chk"><input type="checkbox" id="a7p"><label for="a7p">I have permission to show my clients' faces and results.</label></div>
+<div class="chk"><input type="checkbox" id="a7n"><label for="a7n">I'm not sure about permission yet. Don't use client photos in the draft.</label></div>
+<textarea id="a7" placeholder="Anything about the photos (e.g. which is your favourite)" style="margin-top:8px;min-height:64px"></textarea></div>
+
+<div class="q"><label class="t">8. Goal and common questions</label><p class="h">What's the one thing a visitor should do? And what do customers ask you most?</p>
+<div class="row"><select id="a8g"><option value="">Main goal…</option><option>Book an appointment</option><option>Message me on WhatsApp</option><option>Call me</option><option>Follow me on Instagram</option><option>Buy a product</option></select>
+<textarea id="a8" placeholder="Common questions (price, pain, how long it lasts, aftercare, cancellations…)"></textarea></div></div>
+
+<div class="bar"><button id="go">Create my summary</button></div>
+
+<div id="out"><div class="q"><label class="t">Your summary</label><p class="h">A copy should have downloaded to your device automatically. If it didn't, tap Download or Copy. Then send it to us with your photos and screenshots.</p>
+<textarea id="txt" readonly></textarea>
+<div class="bar"><button id="cp">Copy</button><button class="alt" id="dl" style="display:none">Download .txt</button></div></div></div>
+</form></div>
+<script>
+const $=i=>document.getElementById(i).value.trim();
+function build(){
+ const L=[];const add=(k,v)=>L.push(k+': '+(v||'[not answered]'));
+ L.push('CLIENT QUESTIONNAIRE ANSWERS','');
+ add('1. Business name',$('a1n'));add('   What they do / audience',$('a1'));
+ add('2. Location and how they work',$('a2'));
+ L.push('3. Services / products (name, from price, duration or description):');L.push($('a3')||'[not answered]');
+ L.push('4. Contact');add('   WhatsApp',$('a4w'));add('   Phone',$('a4p'));add('   Email',$('a4e'));add('   Social handle',$('a4i'));add('   Preferred booking method',$('a4b'));add('   Booking link',$('a4l'));add('   Website language',$('a4g'));
+ L.push('5. Look and feel');add('   Reference sites and what they like',$('a5r'));add('   Brand colours / logo / font',$('a5c'));add('   Mood',$('a5m'));add('   Dislikes',$('a5d'));
+ add('6. About / tagline / qualifications / reviews',$('a6'));
+ const p=document.getElementById('a7p').checked?'Yes, has permission for client photos':document.getElementById('a7n').checked?'Not sure yet - do not use client photos':'[not answered]';
+ add('7. Client photo permission',p);add('   Photo folder link',$('a7l'));add('   Photo notes',$('a7'));
+ add('8. Main goal',$('a8g'));add('   Common customer questions',$('a8'));
+ return L.join('\n');
+}
+go.onclick=()=>{txt.value=build();out.style.display='block';out.scrollIntoView({behavior:'smooth'});if(typeof window.claude==='undefined'){try{dl.onclick()}catch(e){}}};
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt.value)}catch(e){txt.select();document.execCommand('copy')}cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1500)};
+if(typeof window.claude==='undefined'){dl.style.display='';}
+dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt.value],{type:'text/plain'}));a.download='website-questionnaire.txt';document.body.appendChild(a);a.click();a.remove()};
+</script></body></html>
